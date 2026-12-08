@@ -33,7 +33,7 @@ function PassInput({ name, label: text, minLength, autoComplete, placeholder }) 
 const IdentField = () => (
   <div>
     <label className={label}>Mobile number or email</label>
-    <input name="login" required maxLength={120} placeholder="01XXXXXXXXX or you@example.com" autoComplete="username" autoCapitalize="none" spellCheck={false} className={field} />
+    <input name="login" required maxLength={120} placeholder="(505) 575-0608 or you@example.com" autoComplete="username" autoCapitalize="none" spellCheck={false} className={field} />
   </div>
 );
 const EmailField = () => (
@@ -45,7 +45,7 @@ const EmailField = () => (
 const MobileField = () => (
   <div>
     <label className={label}>Mobile number</label>
-    <input name="mobile" required inputMode="numeric" maxLength={11} placeholder="01XXXXXXXXX" autoComplete="tel" className={field} />
+    <input name="mobile" required inputMode="tel" maxLength={25} placeholder="(505) 575-0608" autoComplete="tel" className={field} />
   </div>
 );
 const NameField = () => (

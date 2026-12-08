@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { SIZES, PRICE_RANGES } from "@/lib/products";
+import { PRICE_RANGES } from "@/lib/products";
 import { useStore } from "./Store";
 import ProductCard from "./ProductCard";
 import HeroCarousel from "./HeroCarousel";
@@ -25,7 +25,6 @@ export default function Shop({ products, hasMore = false, categories = [], noCol
   };
   const [cat, setCat] = useState("All");
   const [type, setType] = useState("All");
-  const [size, setSize] = useState("");
   const [range, setRange] = useState(-1);
   const [sort, setSort] = useState("new");
   const [onlyWish, setOnlyWish] = useState(false);
@@ -34,15 +33,14 @@ export default function Shop({ products, hasMore = false, categories = [], noCol
   const list = useMemo(() => {
     let l = items.filter((p) =>
       (cat === "All" || p.category === cat) && (type === "All" || p.kind === type) &&
-      (!size || p.sizes.includes(size)) &&
       (range < 0 || (p.price >= PRICE_RANGES[range][1] && p.price <= PRICE_RANGES[range][2])) && (!onlyWish || wish.includes(p.id)));
     if (sort === "low") l = [...l].sort((a, b) => a.price - b.price);
     if (sort === "high") l = [...l].sort((a, b) => b.price - a.price);
     if (sort === "rating") l = [...l].sort((a, b) => b.rating - a.rating);
     return l;
-  }, [items, cat, type, size, range, sort, onlyWish, wish]);
+  }, [items, cat, type, range, sort, onlyWish, wish]);
 
-  const reset = () => { setCat("All"); setType("All"); setSize(""); setRange(-1); setOnlyWish(false); };
+  const reset = () => { setCat("All"); setType("All"); setRange(-1); setOnlyWish(false); };
   const Group = ({ title, children }) => <div className="mb-6"><h4 className="font-semibold mb-2">{title}</h4><div className="flex flex-wrap gap-2">{children}</div></div>;
 
   return (
@@ -73,9 +71,6 @@ export default function Shop({ products, hasMore = false, categories = [], noCol
           </Group>
           <Group title="Price (Tk)">
             {PRICE_RANGES.map((r, i) => <button key={r[0]} onClick={() => setRange(range === i ? -1 : i)} className={chip(range === i)}>{r[0]}</button>)}
-          </Group>
-          <Group title="Size">
-            {SIZES.map((s) => <button key={s} onClick={() => setSize(size === s ? "" : s)} className={chip(size === s)}>{s}</button>)}
           </Group>
           <label className="flex items-center gap-2 text-sm mb-4"><input type="checkbox" checked={onlyWish} onChange={(e) => setOnlyWish(e.target.checked)} /> Wishlist only</label>
           <button onClick={reset} className="text-sm underline text-plum">Clear all filters</button>
