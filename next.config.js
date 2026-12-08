@@ -1,5 +1,6 @@
 module.exports = {
   reactStrictMode: true,
+  poweredByHeader: false,
   experimental: {
     serverActions: { bodySizeLimit: "5mb" },
     serverComponentsExternalPackages: ["pdfkit"],

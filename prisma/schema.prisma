@@ -29,6 +29,7 @@ model Product {
   usage       String   @default("")
   kind        String   @default("Single")
   freeDelivery Boolean @default(false)
+  shipping     Int     @default(10)
   video        String  @default("")
   colorImages  String  @default("")
   comboItems  String   @default("")
@@ -105,7 +106,9 @@ model Customer {
   address   String
   district  String   @default("")
   thana     String   @default("")
+  email        String @default("")
   passwordHash String @default("")
+  @@index([email])
   createdAt DateTime @default(now())
   orders    Order[]
 }

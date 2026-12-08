@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { PAYMENTS } from "@/lib/constants";
 import { DISTRICTS } from "@/lib/districts";
 import { pushToMobile } from "@/lib/push";
-import { DELIVERY_FLAT } from "@/lib/delivery";
+import { deliveryFee } from "@/lib/delivery";
 import { getCustomer, fullAddress } from "@/lib/customer-auth";
 
 const bad = (error) => NextResponse.json({ error }, { status: 400 });
@@ -34,7 +34,7 @@ export async function POST(req) {
   const district = String(b.district || customer.district || "");
   if (!DISTRICTS.includes(district)) return bad("Select your state.");
   // Sob product free delivery hole 0, na hole district onujayi charge (server e hisab, browser e na)
-  const fee = lines.every((l) => map.get(l.productId)?.freeDelivery) ? 0 : DELIVERY_FLAT;
+  const fee = deliveryFee(lines.map((l) => ({ free: map.get(l.productId)?.freeDelivery, shipping: map.get(l.productId)?.shipping })));
   const orderNo = "ORD" + Math.floor(100000 + Math.random() * 900000);
 
   // Stock ache kina check kori (stock kombe Admin Confirm korle). Cost price order er shathe save thake.

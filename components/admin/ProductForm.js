@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { saveProduct, getVideoUploadUrl, getImageUploadUrl } from "@/lib/actions";
-import { COLORS, SIZES } from "@/lib/products";
+import { COLORS, SIZES, colorChoices } from "@/lib/products";
 
 const inp = "w-full border border-line rounded-md px-3 py-2";
 // DB format: "Color|url" prottek line e
@@ -75,9 +75,10 @@ export default function ProductForm({ product, categories = [], error }) {
       <label className="block text-sm">Usages (comma diye: Casual Wear, Party Wear)<input name="usage" maxLength={120} defaultValue={p?.usage} className={inp} /></label>
       <label className="block text-sm">Size note (e.g. 180/85 cm, replaces the Sizes checkboxes)<input name="sizeNote" maxLength={40} defaultValue={p?.sizeNote} className={inp} /></label>
 
+      <label className="block text-sm">Delivery charge for this product, $1 to $10 (Free delivery tick thakle eta lage na)<input name="shipping" type="number" min={1} max={10} step={1} required defaultValue={p?.shipping ?? 10} className={inp} /></label>
       <fieldset className="text-sm"><legend className="mb-1">Colors{usesColor ? "" : " (this category has no color swatches, names only)"}</legend>
         {usesColor && (
-          <div className="flex flex-wrap gap-3 mb-2">{Object.entries(COLORS).map(([n, hex]) => (
+          <div className="flex flex-wrap gap-3 mb-2">{colorChoices(p).map(([n, hex]) => (
             <label key={n} className="flex items-center gap-1"><input type="checkbox" name="colors" value={n} defaultChecked={p?.colors.split(",").includes(n)} /><span className="w-4 h-4 rounded-full inline-block border border-line" style={{ background: hex }} />{n}</label>
           ))}</div>
         )}

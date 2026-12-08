@@ -30,6 +30,18 @@ function PassInput({ name, label: text, minLength, autoComplete, placeholder }) 
   );
 }
 
+const IdentField = () => (
+  <div>
+    <label className={label}>Mobile number or email</label>
+    <input name="login" required maxLength={120} placeholder="01XXXXXXXXX or you@example.com" autoComplete="username" autoCapitalize="none" spellCheck={false} className={field} />
+  </div>
+);
+const EmailField = () => (
+  <div>
+    <label className={label}>Email (optional)</label>
+    <input name="email" type="email" maxLength={120} placeholder="you@example.com" autoComplete="email" autoCapitalize="none" className={field} />
+  </div>
+);
 const MobileField = () => (
   <div>
     <label className={label}>Mobile number</label>
@@ -82,7 +94,7 @@ export default function AuthPanel({ mode = "login", error = "", next = "/account
 
           {tab === "login" && (
             <>
-              <MobileField />
+              <IdentField />
               <PassInput name="password" label="Password" autoComplete="current-password" placeholder="Enter your password" />
               {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>}
               <button className={primary}>Sign in</button>
@@ -97,13 +109,14 @@ export default function AuthPanel({ mode = "login", error = "", next = "/account
             <>
               <NameField />
               <MobileField />
+              <EmailField />
               <AreaFields />
               <div>
                 <label className={label}>Home address</label>
                 <textarea name="address" required rows={2} maxLength={250} autoComplete="street-address" placeholder="House no, road no, area" className={area} />
               </div>
-              <PassInput name="password" label="Password (at least 8 characters)" minLength={8} autoComplete="new-password" placeholder="At least 8 characters" />
-              <PassInput name="password2" label="Re-enter password" minLength={8} autoComplete="new-password" placeholder="Re-enter password" />
+              <PassInput name="password" label="Password (8+ characters, letters and numbers)" minLength={8} autoComplete="new-password" placeholder="e.g. Nova2026 (letters and numbers)" />
+              <PassInput name="password2" label="Re-enter password" minLength={8} autoComplete="new-password" placeholder="Type the same password again" />
               {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>}
               <button className={primary}>Create account</button>
               <p className="pt-2 text-center text-sm text-ink/70">Already have an account? <button type="button" onClick={() => setTab("login")} className={link}>Sign in</button></p>
@@ -116,7 +129,7 @@ export default function AuthPanel({ mode = "login", error = "", next = "/account
               <NameField />
               <MobileField />
               <AreaFields />
-              <PassInput name="password" label="New password (at least 8 characters)" minLength={8} autoComplete="new-password" placeholder="New password" />
+              <PassInput name="password" label="New password (8+ characters, letters and numbers)" minLength={8} autoComplete="new-password" placeholder="e.g. Nova2026 (letters and numbers)" />
               {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>}
               <button className={primary}>Set new password</button>
               <p className="pt-2 text-center text-sm text-ink/70"><button type="button" onClick={() => setTab("login")} className={link}>Back to sign in</button></p>

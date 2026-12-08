@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCategories } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { SHOP_NAME } from "@/lib/config";
-import { WhatsAppIcon, FacebookIcon, TikTokIcon } from "@/components/SocialIcons";
+import { FacebookIcon, TikTokIcon } from "@/components/SocialIcons";
 
 const h = "font-semibold text-white mb-3 uppercase tracking-wide text-xs";
 const link = "inline-flex items-center gap-2 hover:text-white";
@@ -20,7 +20,6 @@ export default async function Footer() {
             : <p className="font-head text-2xl text-white">{SHOP_NAME}</p>}
           <p className="leading-relaxed text-white/70">{s.footerTitle}</p>
           <div className="flex flex-wrap gap-3 pt-1">
-            {s.whatsappLink && <a href={s.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:opacity-80"><WhatsAppIcon /></a>}
             {s.facebookLink && <a href={s.facebookLink} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:opacity-80"><FacebookIcon /></a>}
             {s.tiktokLink && <a href={s.tiktokLink} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:opacity-80"><TikTokIcon /></a>}
             {extra.map(([label, url]) => (
@@ -41,7 +40,6 @@ export default async function Footer() {
           <ul className="space-y-2">
             {s.phone && <li><a href={`tel:${s.phone}`} className="hover:text-white">{s.phone}</a></li>}
             {s.email && <li><a href={`mailto:${s.email}`} className="break-all hover:text-white">{s.email}</a></li>}
-            {s.whatsappLink && <li><a href={s.whatsappLink} target="_blank" rel="noopener noreferrer" className={link}><WhatsAppIcon className="w-6 h-6" />WhatsApp chat</a></li>}
             {s.facebookLink && <li><a href={s.facebookLink} target="_blank" rel="noopener noreferrer" className={link}><FacebookIcon className="w-6 h-6" />Facebook page</a></li>}
             {s.tiktokLink && <li><a href={s.tiktokLink} target="_blank" rel="noopener noreferrer" className={link}><TikTokIcon className="w-6 h-6" />TikTok</a></li>}
             {extra.map(([label, url]) => <li key={"l" + label + url}><a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-white">{label}</a></li>)}

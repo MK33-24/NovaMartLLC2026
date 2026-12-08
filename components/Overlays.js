@@ -3,10 +3,8 @@ import { useState } from "react";
 import { useStore } from "./Store";
 import { Visual } from "./ProductCard";
 import { COLORS, REVIEWS } from "@/lib/products";
-import { WHATSAPP } from "@/lib/config";
 import { DISTRICTS } from "@/lib/districts";
-import { deliveryFee } from "@/lib/delivery";
-import { WhatsAppIcon } from "@/components/SocialIcons";
+import { deliveryFee, clampShip } from "@/lib/delivery";
 
 const input = "w-full border border-line rounded-md px-3 py-2";
 const btn = "w-full bg-plum text-white rounded-md py-3 font-medium";
@@ -101,7 +99,7 @@ function QuickView({ p }) {
           <p className="mt-6 text-xs font-semibold tracking-[0.15em] uppercase text-ink/50">Summary</p>
           <div className="mt-2 space-y-1">
             <Row label="Colors">{colorOpts.length ? colorOpts.map((c) => <button key={c} onClick={() => { if (!colors.includes(c) && p.colorImages?.[c]) setIdx(imgs.indexOf(p.colorImages[c])); setColors((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c])); }} className={pill(colors.includes(c))}>{c}</button>) : <Empty />}</Row>
-            <Row label="Delivery">{p.freeDelivery ? <span className={pill(false)}>Free delivery</span> : <span className="text-sm text-ink/70">Flat $10 shipping</span>}</Row>
+            <Row label="Delivery">{p.freeDelivery ? <span className={pill(false)}>Free delivery</span> : <span className="text-sm text-ink/70">{`$${clampShip(p.shipping)} delivery charge`}</span>}</Row>
             <Row label="Material">{p.material ? <span className={pill(false)}>{p.material}</span> : <Empty />}</Row>
             <Row label="Size">{sizeOpts.length ? sizeOpts.map((s) => <button key={s} onClick={() => setSize(s)} className={pill(size === s)}>{s}</button>) : <Empty />}</Row>
             <Row label="Usages">{usages.length ? usages.map((u) => <span key={u} className={pill(false)}>{u}</span>) : <Empty />}</Row>
@@ -209,7 +207,6 @@ export default function Overlays() {
     <>
       {ui.quick && <QuickView key={ui.quick.id} p={ui.quick} />}
       {ui.cart && <Cart />}
-      <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello, I have a question about a product.")}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 drop-shadow-lg transition hover:scale-105"><WhatsAppIcon className="w-14 h-14" /></a>
     </>
   );
 }

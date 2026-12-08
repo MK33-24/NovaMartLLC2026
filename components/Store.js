@@ -19,7 +19,7 @@ export function StoreProvider({ children, customer = null, shop = {} }) {
   const addToCartRaw = (p, size, color, qty = 1) => setCart((c) => {
     const i = c.findIndex((x) => x.id === p.id && x.size === size && x.color === color);
     if (i >= 0) return c.map((x, j) => (j === i ? { ...x, qty: x.qty + qty } : x));
-    return [...c, { id: p.id, name: p.name, price: p.price, hue: p.hue, image: p.image, size, color, qty, free: !!p.freeDelivery }];
+    return [...c, { id: p.id, name: p.name, price: p.price, hue: p.hue, image: p.image, size, color, qty, free: !!p.freeDelivery, shipping: p.shipping }];
   });
   const addToCart = (p, size, color, qty = 1) => {
     addToCartRaw(p, size, color, qty);
