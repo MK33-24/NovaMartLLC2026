@@ -31,7 +31,7 @@ export default function PushOptIn() {
     if (!/^01[3-9]\d{8}$/.test(mobile)) return setMsg("Shothik mobile number din.");
     try {
       const perm = await Notification.requestPermission();
-      if (perm !== "granted") return setMsg("Notification allow kora hoyni.");
+      if (perm !== "granted") return setMsg("Notifications were not allowed.");
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toUint8(KEY) });
       const res = await fetch("/api/push/subscribe", {

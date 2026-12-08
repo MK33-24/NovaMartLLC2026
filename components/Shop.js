@@ -69,7 +69,7 @@ export default function Shop({ products, hasMore = false, categories = [], noCol
           <Group title="Type">
             {[["All", "All"], ["Single", "Single"], ["Combo", "Combo"]].map(([v, l]) => <button key={v} onClick={() => setType(v)} className={chip(type === v)}>{l}</button>)}
           </Group>
-          <Group title="Price (Tk)">
+          <Group title="Price ($)">
             {PRICE_RANGES.map((r, i) => <button key={r[0]} onClick={() => setRange(range === i ? -1 : i)} className={chip(range === i)}>{r[0]}</button>)}
           </Group>
           <label className="flex items-center gap-2 text-sm mb-4"><input type="checkbox" checked={onlyWish} onChange={(e) => setOnlyWish(e.target.checked)} /> Wishlist only</label>

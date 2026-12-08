@@ -46,8 +46,8 @@ export default async function Reports({ searchParams }) {
         <a href={`/admin/reports/export?range=${key}`} className="ml-auto bg-plum text-white rounded-md px-4 py-2 text-sm">Download CSV (Excel)</a>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
-        <Box l="Revenue (Tk)" v={revenue.toLocaleString()} /><Box l="Product cost (Tk)" v={cogs.toLocaleString()} />
-        <Box l="Courier+packing+other (Tk)" v={expenses.toLocaleString()} /><Box l="Net profit (Tk)" v={profit.toLocaleString()} />
+        <Box l="Revenue ($)" v={revenue.toLocaleString()} /><Box l="Product cost ($)" v={cogs.toLocaleString()} />
+        <Box l="Courier+packing+other ($)" v={expenses.toLocaleString()} /><Box l="Net profit ($)" v={profit.toLocaleString()} />
         <Box l="Profit margin" v={`${margin}%`} /><Box l="Orders (cancel/return bade)" v={valid.length} />
         <Box l="Delivered" v={byStatus.get("Delivered") || 0} /><Box l="Cancelled / Returned" v={`${byStatus.get("Cancelled") || 0} / ${byStatus.get("Returned") || 0}`} />
       </div>

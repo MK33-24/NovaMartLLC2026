@@ -17,29 +17,29 @@ export default function ProductForm({ product, categories = [], error }) {
   const usesColor = categories.find((c) => c.name === cat)?.usesColor ?? true;
   const uploadVideo = async (file) => {
     if (!file) return;
-    if (file.size > 30 * 1024 * 1024) return setVidMsg("Video 30 MB er kom hote hobe.");
+    if (file.size > 30 * 1024 * 1024) return setVidMsg("Video must be under 30 MB.");
     setVidMsg("Uploading video...");
     try {
       const { uploadUrl, publicUrl, contentType } = await getVideoUploadUrl(file.name, file.type);
       const res = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": contentType }, body: file });
       if (!res.ok) throw new Error("upload failed (" + res.status + ")");
       setVideoUrl(publicUrl);
-      setVidMsg("Video uploaded. Ekhon Save/Add korun.");
+      setVidMsg("Video uploaded. Now click Save or Add.");
     } catch (e) {
       setVidMsg("Upload failed: " + (e.message || "try again"));
     }
   };
   const uploadColorImage = async (file) => {
     if (!file) return;
-    if (!pickColor) return setVidMsg("Age color select korun, tarpor chobi din.");
-    if (file.size > 4 * 1024 * 1024) return setVidMsg("Chobi 4 MB er kom hote hobe.");
+    if (!pickColor) return setVidMsg("Select a color first, then upload the image.");
+    if (file.size > 4 * 1024 * 1024) return setVidMsg("Image must be under 4 MB.");
     setVidMsg("Uploading color image...");
     try {
       const { uploadUrl, publicUrl, contentType } = await getImageUploadUrl(file.name, file.type);
       const res = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": contentType }, body: file });
       if (!res.ok) throw new Error("upload failed (" + res.status + ")");
       setColorImgs((prev) => [...prev.filter((x) => x.name !== pickColor), { name: pickColor, url: publicUrl }]);
-      setVidMsg("Color image added. Save korte bhulben na.");
+      setVidMsg("Color image added. Remember to click Save.");
     } catch (e) {
       setVidMsg("Upload failed: " + (e.message || "try again"));
     }
@@ -66,12 +66,12 @@ export default function ProductForm({ product, categories = [], error }) {
         </select>
         {categories.length === 0 && <span className="text-red-700">Add a category on the Categories page first.</span>}
       </label>
-      <label className="block text-sm">Price (Tk)<input name="price" type="number" min="1" required defaultValue={p?.price} className={inp} /></label>
-      <label className="block text-sm">Old price (Tk, to show discount, optional)<input name="oldPrice" type="number" min="1" defaultValue={p?.oldPrice ?? ""} className={inp} /></label>
-      <label className="block text-sm">Purchase cost (Tk)<input name="costPrice" type="number" min="0" defaultValue={p?.costPrice ?? 0} className={inp} /></label>
+      <label className="block text-sm">Price ($)<input name="price" type="number" min="1" required defaultValue={p?.price} className={inp} /></label>
+      <label className="block text-sm">Old price ($, to show discount, optional)<input name="oldPrice" type="number" min="1" defaultValue={p?.oldPrice ?? ""} className={inp} /></label>
+      <label className="block text-sm">Purchase cost ($)<input name="costPrice" type="number" min="0" defaultValue={p?.costPrice ?? 0} className={inp} /></label>
       <label className="block text-sm">Stock<input name="stock" type="number" min="0" required defaultValue={p?.stock ?? 10} className={inp} /></label>
       <label className="block text-sm">Material (e.g. Smoothie Cotton)<input name="material" maxLength={60} defaultValue={p?.material} className={inp} /></label>
-      <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="freeDelivery" defaultChecked={p?.freeDelivery} /> Free delivery (ei product e delivery charge lagbe na)</label>
+      <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="freeDelivery" defaultChecked={p?.freeDelivery} /> Free delivery (no delivery charge for this product)</label>
       <label className="block text-sm">Usages (comma diye: Casual Wear, Party Wear)<input name="usage" maxLength={120} defaultValue={p?.usage} className={inp} /></label>
       <label className="block text-sm">Size note (e.g. 180/85 cm, replaces the Sizes checkboxes)<input name="sizeNote" maxLength={40} defaultValue={p?.sizeNote} className={inp} /></label>
 
@@ -127,7 +127,7 @@ export default function ProductForm({ product, categories = [], error }) {
         {videoUrl && <video src={videoUrl} controls playsInline className="mb-2 h-40 rounded-md bg-black" />}
         <div className="flex flex-wrap items-center gap-3">
           <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => uploadVideo(e.target.files?.[0])} className="text-sm" />
-          {videoUrl && <button type="button" onClick={() => { setVideoUrl(""); setVidMsg("Video removed. Save korle ei product theke video chole jabe."); }} className="underline text-red-700">Remove video</button>}
+          {videoUrl && <button type="button" onClick={() => { setVideoUrl(""); setVidMsg("Video removed. Click Save to remove it from this product."); }} className="underline text-red-700">Remove video</button>}
         </div>
         {vidMsg && <p className="mt-1 text-xs text-ink/70">{vidMsg}</p>}
         <input type="hidden" name="videoUrl" value={videoUrl} />

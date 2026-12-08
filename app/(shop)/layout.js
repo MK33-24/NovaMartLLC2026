@@ -23,7 +23,7 @@ export default async function ShopLayout({ children }) {
   const unread = c ? await db.notification.count({ where: { read: false, order: { customerId: c.id } } }) : 0;
   const customer = c ? { id: c.id, name: c.name, mobile: c.mobile, address: fullAddress(c), district: c.district } : null;
   return (
-    <StoreProvider customer={customer} shop={{ bkashNumber: s.bkashNumber, nagadNumber: s.nagadNumber, sendMoneyNote: s.sendMoneyNote }}>
+    <StoreProvider customer={customer} shop={{ sendMoneyNote: s.sendMoneyNote }}>
       <Header unread={unread} logo={s.logo || ""} />
       <main>{children}</main>
       <Footer />

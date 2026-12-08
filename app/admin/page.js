@@ -16,7 +16,7 @@ export default async function Dashboard() {
   const low = products.filter((p) => p.stock <= LOW_STOCK);
   const stats = [
     ["Total orders", orders.length, "/admin/orders"], ["Pending orders", orders.filter((o) => o.status === "Pending").length, "/admin/orders?status=Pending"],
-    ["Revenue (Tk)", revenue.toLocaleString(), "/admin/reports"], ["Net profit (Tk)", profit.toLocaleString(), "/admin/reports"], ["Customers", customers, "/admin/customers"],
+    ["Revenue ($)", revenue.toLocaleString(), "/admin/reports"], ["Net profit ($)", profit.toLocaleString(), "/admin/reports"], ["Customers", customers, "/admin/customers"],
     ["Products", products.length, "/admin/products"], ["Low / out of stock", low.length, "/admin/inventory?filter=low"],
   ];
   return (

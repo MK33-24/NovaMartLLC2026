@@ -51,6 +51,6 @@ export async function POST(req) {
         logs: { create: [{ status: "Pending" }] }, notifications: { create: [{ message: `Your order has been placed successfully. (Order ${orderNo})` }] } } });
     });
   } catch (e) { return bad(e.message || "Could not place the order."); }
-  pushToMobile(mobile, "Nova Mart", `Your order has been placed successfully. (Order ${orderNo})`).catch(() => {});
+  pushToMobile(mobile, "Nova Mart LLC", `Your order has been placed successfully. (Order ${orderNo})`).catch(() => {});
   return NextResponse.json({ orderNo });
 }

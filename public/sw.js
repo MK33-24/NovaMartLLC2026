@@ -1,5 +1,5 @@
 self.addEventListener("push", (event) => {
-  let data = { title: "Nova Mart", body: "You have an order update.", url: "/account" };
+  let data = { title: "Nova Mart LLC", body: "You have an order update.", url: "/account" };
   try { data = { ...data, ...event.data.json() }; } catch (e) {}
   event.waitUntil(
     self.registration.showNotification(data.title, {

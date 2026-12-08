@@ -17,7 +17,7 @@ export default async function Inventory({ searchParams }) {
   const units = all.reduce((s, p) => s + p.stock, 0);
   const value = all.reduce((s, p) => s + p.stock * p.price, 0);
   const lowN = all.filter((p) => p.stock > 0 && p.stock <= LOW_STOCK).length, outN = all.filter((p) => p.stock === 0).length;
-  const stats = [["Total units", units.toLocaleString()], ["Stock value (Tk)", value.toLocaleString()], [`Low stock (${LOW_STOCK} or less)`, lowN], ["Out of stock", outN]];
+  const stats = [["Total units", units.toLocaleString()], ["Stock value ($)", value.toLocaleString()], [`Low stock (${LOW_STOCK} or less)`, lowN], ["Out of stock", outN]];
   const tab = (on) => `px-3 py-1.5 rounded-full border text-sm ${on ? "bg-plum text-white border-plum" : "border-line bg-white"}`;
   return (
     <>

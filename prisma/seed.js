@@ -1,6 +1,6 @@
 const { PrismaClient } = require("@prisma/client");
 const db = new PrismaClient();
-// Nova Mart sample products. Price USD. Colors must match lib/products.js COLORS list.
+// Nova Mart LLC sample products. Price USD. Colors must match lib/products.js COLORS list.
 // [name, category, price, oldPrice, colors, sizes(storage), rating, reviews, hue, description]
 const P = [
   ["Wireless Noise-Cancelling Headphones", "Audio", 129, 179, "Black,White,Navy", "", 4.7, 58, 210, "Over-ear Bluetooth headphones with active noise cancelling and 30-hour battery."],

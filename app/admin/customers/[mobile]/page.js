@@ -14,7 +14,7 @@ export default async function Customer({ params }) {
   const valid = orders.filter((o) => isActive(o.status));
   const spent = valid.reduce((s, o) => s + o.total, 0);
   const addresses = [...new Set(orders.map((o) => o.address))];
-  const stats = [["Orders", orders.length], ["Total spent (Tk)", spent.toLocaleString()], ["Avg order (Tk)", valid.length ? Math.round(spent / valid.length).toLocaleString() : 0], ["First order", fmtDate(orders[orders.length - 1].createdAt).split(",")[0]]];
+  const stats = [["Orders", orders.length], ["Total spent ($)", spent.toLocaleString()], ["Avg order ($)", valid.length ? Math.round(spent / valid.length).toLocaleString() : 0], ["First order", fmtDate(orders[orders.length - 1].createdAt).split(",")[0]]];
   return (
     <>
       <Link href="/admin/customers" className="underline text-sm">Back to customers</Link>

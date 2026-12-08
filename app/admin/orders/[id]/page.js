@@ -99,7 +99,7 @@ export default async function OrderDetail({ params, searchParams }) {
             </p>
             <form action={markPaymentReceived} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="id" value={o.id} />
-              <label className="text-sm">Amount received (Tk)<input name="amount" type="number" min="0" defaultValue={o.amountPaid || o.total} className="block w-40 rounded-md border px-3 py-2" /></label>
+              <label className="text-sm">Amount received ($)<input name="amount" type="number" min="0" defaultValue={o.amountPaid || o.total} className="block w-40 rounded-md border px-3 py-2" /></label>
               <button className="rounded-md bg-plum px-4 py-2 text-sm text-white">Confirm payment & notify customer</button>
             </form>
           </section>
@@ -107,10 +107,10 @@ export default async function OrderDetail({ params, searchParams }) {
           <form action={updateOrderCosts} className="bg-white border border-line rounded-xl p-4 grid grid-cols-2 gap-3">
             <h3 className="font-head text-xl text-plum col-span-2">Discount & expenses</h3>
             <input type="hidden" name="id" value={o.id} />
-            <label className="text-sm">Discount (Tk)<input name="discount" type="number" min="0" defaultValue={o.discount} className={inp} /></label>
-            <label className="text-sm">Courier cost (Tk)<input name="courierCost" type="number" min="0" defaultValue={o.courierCost} className={inp} /></label>
-            <label className="text-sm">Packaging cost (Tk)<input name="packagingCost" type="number" min="0" defaultValue={o.packagingCost} className={inp} /></label>
-            <label className="text-sm">Other expenses (Tk)<input name="otherExpense" type="number" min="0" defaultValue={o.otherExpense} className={inp} /></label>
+            <label className="text-sm">Discount ($)<input name="discount" type="number" min="0" defaultValue={o.discount} className={inp} /></label>
+            <label className="text-sm">Courier cost ($)<input name="courierCost" type="number" min="0" defaultValue={o.courierCost} className={inp} /></label>
+            <label className="text-sm">Packaging cost ($)<input name="packagingCost" type="number" min="0" defaultValue={o.packagingCost} className={inp} /></label>
+            <label className="text-sm">Other expenses ($)<input name="otherExpense" type="number" min="0" defaultValue={o.otherExpense} className={inp} /></label>
             <button className="col-span-2 bg-plum text-white rounded-md py-2">Save</button>
             <p className="col-span-2 text-xs text-ink/60">Discount reduces the order total (shown on the invoice).</p>
           </form>

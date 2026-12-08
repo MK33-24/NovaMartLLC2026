@@ -50,7 +50,7 @@ export default async function Settings({ searchParams }) {
 
       <section className={`${box} mt-5`}>
         <h3 className="font-semibold mb-1">Footer, contact, social links & payment</h3>
-        <p className="text-sm text-ink/60 mb-4">Ekhane change korle footer, checkout e payment number ebong social link shob update hobe.</p>
+        <p className="text-sm text-ink/60 mb-4">Changes here update the footer, checkout payment details and social links.</p>
         <form action={saveSiteText} className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label className="block text-sm">Footer title<textarea name="footerTitle" rows={2} defaultValue={s.footerTitle} className={inp} /></label>
@@ -64,8 +64,6 @@ export default async function Settings({ searchParams }) {
           {field("officeAddress", "Office address")}
           {field("deliveryNote", "Delivery note")}
           <div className="sm:col-span-2 border-t border-line pt-3 mt-1 font-medium text-sm">Payment (checkout e dekhabe)</div>
-          {field("bkashNumber", "bKash personal number")}
-          {field("nagadNumber", "Nagad personal number")}
           <div className="sm:col-span-2">
             <label className="block text-sm">Send money note (charge er lekha)<textarea name="sendMoneyNote" rows={2} defaultValue={s.sendMoneyNote} className={inp} /></label>
           </div>
