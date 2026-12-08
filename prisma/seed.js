@@ -15,7 +15,7 @@ const P = [
   ["Gaming Mouse RGB", "Gaming", 45, 60, "Black", "", 4.6, 140, 0, "Lightweight gaming mouse with adjustable DPI and RGB lighting."],
 ];
 const STOCK = [24, 12, 40, 18, 6, 30, 45, 80, 5, 0];
-const CATS = ["Audio", "Wearables", "Gaming", "Accessories", "Pet Accessories", "Home Decor", "Electrical Gadgets"];
+const CATS = ["Pet Accessories", "Home Decor", "Electrical Gadgets", "Wearables", "Gaming", "Accessories"];
 (async () => {
   if (!(await db.product.count())) {
     for (const [i, [name, category, price, oldPrice, colors, sizes, rating, reviews, hue, description]] of P.entries())
