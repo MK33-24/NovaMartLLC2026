@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useStore } from "./Store";
 
 export const Visual = ({ p, className = "" }) => p.image
@@ -53,7 +54,7 @@ export default function ProductCard({ p }) {
           <button onClick={() => toggleWish(p.id)} aria-label={liked ? "Remove from wishlist" : "Add to wishlist"} className={`w-9 h-9 flex items-center justify-center ${liked ? "text-red-600" : "hover:text-plum"}`}><HeartIcon on={liked} /></button>
         </div>
       </div>
-      <h3 className="mt-3 h-[2.6rem] line-clamp-2 overflow-hidden text-center font-head text-[13px] leading-[1.3rem] text-ink sm:text-base">{p.name}</h3>
+      <h3 className="mt-3 h-[2.6rem] line-clamp-2 overflow-hidden text-center font-head text-[13px] leading-[1.3rem] text-ink sm:text-base"><Link href={`/product/${p.id}`} className="hover:underline">{p.name}</Link></h3>
       <p className="mt-0.5 h-4 truncate text-center text-xs text-ink/60">{p.category}</p>
       <p className="mt-1 flex h-6 items-center justify-center text-center text-sm">
         {hasOld && <s className="text-ink/50 mr-2">${p.oldPrice.toLocaleString()}</s>}

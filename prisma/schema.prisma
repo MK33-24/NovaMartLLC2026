@@ -162,3 +162,15 @@ model PushSubscription {
   createdAt DateTime @default(now())
   @@index([mobile])
 }
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String   @default("")
+  company   String   @default("")
+  website   String   @default("")
+  topic     String
+  message   String
+  createdAt DateTime @default(now())
+}

@@ -6,6 +6,11 @@ module.exports = {
     serverComponentsExternalPackages: ["pdfkit"],
     outputFileTracingIncludes: { "/admin/orders/[id]/invoice": ["./lib/fonts/**"] },
   },
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "novamartllc.com" }], destination: "https://www.novamartllc.com/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -2,6 +2,12 @@ import Shop from "@/components/Shop";
 import { db, toProduct, getCategories } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Pet Accessories, Home Decor & Electrical Gadgets",
+  description: "Browse pet accessories, home decor, electrical gadgets, wearables, gaming and accessories at Nova Mart LLC. Fair prices and delivery across the USA.",
+  alternates: { canonical: "/" },
+};
+
 const PAGE = 24;
 
 export default async function Home() {

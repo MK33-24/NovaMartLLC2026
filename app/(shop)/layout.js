@@ -7,13 +7,10 @@ import PushOptIn from "@/components/PushOptIn";
 import { db } from "@/lib/db";
 import { getCustomer, fullAddress } from "@/lib/customer-auth";
 import { getSettings } from "@/lib/settings";
-import { SHOP_NAME, FOOTER_TITLE } from "@/lib/config";
 
 export async function generateMetadata() {
   const s = await getSettings();
   return {
-    title: SHOP_NAME,
-    description: FOOTER_TITLE,
     icons: s.favicon ? { icon: s.favicon, shortcut: s.favicon, apple: s.favicon } : undefined,
   };
 }

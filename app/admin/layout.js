@@ -2,8 +2,8 @@ import Link from "next/link";
 import { isAdmin } from "@/lib/auth";
 import { logoutAction } from "@/lib/actions";
 
-export const metadata = { title: "Admin panel" };
-const links = [["/admin", "Dashboard"], ["/admin/orders", "Orders"], ["/admin/products", "Products"], ["/admin/products/new", "+ New product"], ["/admin/categories", "Categories"], ["/admin/banners", "Banners"], ["/admin/settings", "Settings"], ["/admin/inventory", "Inventory"], ["/admin/customers", "Customers"], ["/admin/reports", "Reports"]];
+export const metadata = { title: "Admin panel", robots: { index: false, follow: false } };
+const links = [["/admin", "Dashboard"], ["/admin/orders", "Orders"], ["/admin/products", "Products"], ["/admin/products/new", "+ New product"], ["/admin/categories", "Categories"], ["/admin/banners", "Banners"], ["/admin/messages", "Messages"], ["/admin/settings", "Settings"], ["/admin/inventory", "Inventory"], ["/admin/customers", "Customers"], ["/admin/reports", "Reports"]];
 export default function AdminLayout({ children }) {
   const authed = isAdmin();
   return (

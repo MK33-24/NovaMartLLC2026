@@ -25,6 +25,8 @@ export default function Header({ unread = 0, logo = "" }) {
                 <button onClick={() => setAskLogout(true)} className="hover:text-plum">Logout</button>
               </>
             ) : <a href="/account" className="hover:text-plum">Login / Register</a>}
+            <a href="/about" className="hover:text-plum font-medium">About</a>
+            <a href="/contact" className="hover:text-plum font-medium">Contact</a>
             <a href="/wishlist" aria-label="Wishlist" className="hover:text-plum">♥ {wish.length}</a>
             <button onClick={() => open("cart")} className="bg-plum text-white rounded-full px-3 py-2 sm:px-4 font-medium">Cart ({count})</button>
           </nav>

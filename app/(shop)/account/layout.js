@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { getCustomer } from "@/lib/customer-auth";
 import AutoRefresh from "@/components/AutoRefresh";
 
-export const metadata = { title: "My Account" };
+export const metadata = { title: "My Account", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AccountLayout({ children }) {
