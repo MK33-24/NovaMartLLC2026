@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PRICE_RANGES } from "@/lib/products";
 import { useStore } from "./Store";
 import ProductCard from "./ProductCard";
@@ -7,7 +7,7 @@ import HeroCarousel from "./HeroCarousel";
 
 const chip = (on) => `px-3 py-2 sm:py-1.5 rounded-full border text-sm ${on ? "bg-plum text-white border-plum" : "border-line hover:border-plum"}`;
 
-export default function Shop({ products, hasMore = false, categories = [], noColorCats = [], banners = [], catImages = {} }) {
+export default function Shop({ products, hasMore = false, categories = [], noColorCats = [], banners = [], catImages = {}, initialCat = "All" }) {
   const { wish } = useStore();
   const [items, setItems] = useState(products);
   const [more, setMore] = useState(hasMore);
@@ -23,7 +23,9 @@ export default function Shop({ products, hasMore = false, categories = [], noCol
       setLoadingMore(false);
     }
   };
-  const [cat, setCat] = useState("All");
+  const [cat, setCat] = useState(initialCat);
+  // Footer / link theke category click korle URL e ?cat= thake, sheta filter kore
+  useEffect(() => { setCat(initialCat); }, [initialCat]);
   const [type, setType] = useState("All");
   const [range, setRange] = useState(-1);
   const [sort, setSort] = useState("new");

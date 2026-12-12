@@ -10,7 +10,9 @@ export const metadata = {
 
 const PAGE = 24;
 
-export default async function Home() {
+export default async function Home({ searchParams }) {
+  const sp = await searchParams;
+  const wanted = typeof sp?.cat === "string" ? sp.cat : "All";
   const [rows, cats, banners] = await Promise.all([
     db.product.findMany({ where: { active: true }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: PAGE + 1 }),
     getCategories(),
@@ -22,6 +24,7 @@ export default async function Home() {
       products={rows.slice(0, PAGE).map((r) => toProduct(r, noColor))}
       hasMore={rows.length > PAGE}
       categories={cats.map((c) => c.name)}
+      initialCat={cats.some((c) => c.name === wanted) ? wanted : "All"}
       noColorCats={[...noColor]}
       banners={banners}
       catImages={Object.fromEntries(cats.filter((c) => c.image).map((c) => [c.name, c.image]))}

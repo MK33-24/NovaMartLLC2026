@@ -31,7 +31,7 @@ export default async function Footer() {
         <div>
           <h4 className={h}>Shop</h4>
           <ul className="space-y-2">
-            {cats.map((c) => <li key={c.id}><Link href="/#shop" className="hover:text-white">{c.name}</Link></li>)}
+            {cats.map((c) => <li key={c.id}><Link href={`/?cat=${encodeURIComponent(c.name)}#shop`} className="hover:text-white">{c.name}</Link></li>)}
             <li><Link href="/about" className="hover:text-white font-medium">About Us</Link></li>
             <li><Link href="/contact" className="hover:text-white font-medium">Contact Us</Link></li>
           </ul>

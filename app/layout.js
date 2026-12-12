@@ -30,6 +30,8 @@ export const metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  // Google search e ei icon (favicon) dekhay. Square PNG, 48px er beshi.
+  icons: { icon: "/brand/favicon.png", shortcut: "/brand/favicon.png", apple: "/brand/favicon.png" },
 };
 
 // Google er jonno business info (Organization). Ekhane bodle dile site e sob page e update hobe.
@@ -39,6 +41,9 @@ const orgLd = {
   name: SHOP_NAME,
   legalName: "Nova Mart LLC",
   url: PUBLIC_URL,
+  // Google search e logo dekhate ei property lage
+  logo: `${PUBLIC_URL}/brand/favicon.png`,
+  image: `${PUBLIC_URL}/brand/favicon.png`,
   email: EMAIL,
   telephone: "+1-505-575-0608",
   address: {
